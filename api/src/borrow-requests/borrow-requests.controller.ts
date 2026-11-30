@@ -5,10 +5,12 @@ import {
   Param,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { BorrowStatus } from '@prisma/client';
 import { BorrowRequestsService } from './borrow-requests.service';
 import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller()
 export class BorrowRequestsController {
@@ -18,15 +20,16 @@ export class BorrowRequestsController {
 
   @Post('borrow-requests')
   create(@Body() dto: CreateBorrowRequestDto) {
-    // Replace 1 with authenticated user id once JWT auth is wired in
     return this.borrowRequestsService.create(1, dto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get('admin/borrow-requests')
   findAll() {
     return this.borrowRequestsService.findAll();
   }
 
+  @UseGuards(JwtAuthGuard)
   @Patch('admin/borrow-requests/:id')
   updateStatus(
     @Param('id') id: string,
