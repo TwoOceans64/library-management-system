@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import axios from 'axios'
 import BookCover from '../components/BookCover'
+import { useReadingList } from '../context/ReadingListContext'
 
 export default function BookDetail() {
   const { id } = useParams()
+  const { has, add, remove } = useReadingList()
   const [book, setBook] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -62,7 +64,7 @@ export default function BookDetail() {
     <div>
       {back}
       <div className="grid gap-8 sm:grid-cols-[220px_1fr]">
-        <div className="max-w-[220px]">
+        <div className="max-w-55">
           <BookCover book={book} />
         </div>
         <div>
@@ -81,6 +83,17 @@ export default function BookDetail() {
             </dd>
           </dl>
           <p className="mt-6 max-w-prose text-slate-700">{book.description}</p>
+          <button
+  type="button"
+  onClick={() => (has(book.id) ? remove(book.id) : add(book))}
+  className={`mt-6 rounded-lg border px-4 py-2 font-semibold ${
+    has(book.id)
+      ? 'border-slate-300 bg-white text-slate-700'
+      : 'border-slate-900 bg-slate-900 text-white'
+  }`}
+>
+  {has(book.id) ? 'Remove from reading list' : 'Add to reading list'}
+</button>
         </div>
       </div>
     </div>
