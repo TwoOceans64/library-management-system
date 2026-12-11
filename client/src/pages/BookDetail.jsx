@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import axios from 'axios'
 import BookCover from '../components/BookCover'
+import ReviewSection from '../components/ReviewSection'
+import { StarDisplay } from '../components/StarRating'
 import { useReadingList } from '../context/ReadingListContext'
 
 export default function BookDetail() {
@@ -36,6 +38,13 @@ export default function BookDetail() {
     return () => controller.abort()
   }, [id])
 
+  // Refreshes the average rating after a review is posted or deleted
+  const refreshBook = () =>
+    axios
+      .get(`${import.meta.env.VITE_API_URL}/books/${id}`)
+      .then((res) => setBook(res.data))
+      .catch(() => {})
+
   const back = (
     <Link to="/" className="mb-6 inline-block font-semibold text-slate-700 underline">
       Back to catalog
@@ -60,6 +69,8 @@ export default function BookDetail() {
     )
   }
 
+  const saved = has(book.id)
+
   return (
     <div>
       {back}
@@ -70,6 +81,9 @@ export default function BookDetail() {
         <div>
           <h1 className="font-serif text-3xl font-bold">{book.title}</h1>
           <p className="mt-1 text-lg text-slate-600">{book.author}</p>
+          <div className="mt-2">
+            <StarDisplay value={book.averageRating} count={book.reviewCount} />
+          </div>
           <dl className="mt-6 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-2">
             <dt className="text-slate-500">Genre</dt>
             <dd>{book.genre.name}</dd>
@@ -84,17 +98,21 @@ export default function BookDetail() {
           </dl>
           <p className="mt-6 max-w-prose text-slate-700">{book.description}</p>
           <button
-  type="button"
-  onClick={() => (has(book.id) ? remove(book.id) : add(book))}
-  className={`mt-6 rounded-lg border px-4 py-2 font-semibold ${
-    has(book.id)
-      ? 'border-slate-300 bg-white text-slate-700'
-      : 'border-slate-900 bg-slate-900 text-white'
-  }`}
->
-  {has(book.id) ? 'Remove from reading list' : 'Add to reading list'}
-</button>
+            type="button"
+            onClick={() => (saved ? remove(book.id) : add(book))}
+            className={`mt-6 rounded-lg border px-4 py-2 font-semibold ${
+              saved
+                ? 'border-slate-300 bg-white text-slate-700'
+                : 'border-slate-900 bg-slate-900 text-white'
+            }`}
+          >
+            {saved ? 'Remove from reading list' : 'Add to reading list'}
+          </button>
         </div>
+      </div>
+
+      <div className="mt-12 border-t border-slate-200 pt-8">
+        <ReviewSection bookId={book.id} onChanged={refreshBook} />
       </div>
     </div>
   )

@@ -65,7 +65,7 @@ export class BooksService {
     ]);
 
     return {
-      data,
+      data: await this.withRatings(data),
       meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
     };
   }
@@ -76,7 +76,8 @@ export class BooksService {
       include: { genre: true },
     });
     if (!book) throw new NotFoundException(`Book ${id} not found`);
-    return book;
+    const [withRating] = await this.withRatings([book]);
+    return withRating;
   }
 
   async create(dto: CreateBookDto) {
@@ -133,6 +134,26 @@ export class BooksService {
   private async ensureGenreExists(genreId: number) {
     const genre = await this.prisma.genre.findUnique({ where: { id: genreId } });
     if (!genre) throw new BadRequestException(`Genre ${genreId} does not exist`);
+  }
+
+  private async withRatings<T extends { id: number }>(books: T[]) {
+    if (books.length === 0) return [];
+    const rows = await this.prisma.review.groupBy({
+      by: ['bookId'],
+      where: { bookId: { in: books.map((b) => b.id) } },
+      _avg: { rating: true },
+      _count: { rating: true },
+    });
+    const byId = new Map(rows.map((r) => [r.bookId, r]));
+    return books.map((b) => {
+      const row = byId.get(b.id);
+      const avg = row?._avg.rating;
+      return {
+        ...b,
+        averageRating: avg ? Math.round(avg * 10) / 10 : null,
+        reviewCount: row?._count.rating ?? 0,
+      };
+    });
   }
 
   private handleError(e: unknown): never {
