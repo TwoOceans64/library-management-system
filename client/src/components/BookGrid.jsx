@@ -51,7 +51,7 @@ export default function BookGrid({ genreId, search, sortBy }) {
         <span className="sr-only">Loading books…</span>
         {Array.from({ length: 8 }, (_, i) => (
           <div key={i} className="animate-pulse">
-            <div className="aspect-[2/3] rounded-lg bg-slate-200" />
+            <div className="aspect-2/3 rounded-lg bg-slate-200" />
             <div className="mt-2 h-3 w-2/3 rounded bg-slate-200" />
           </div>
         ))}

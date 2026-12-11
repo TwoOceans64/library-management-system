@@ -2,6 +2,192 @@
 
 A library catalog built with NestJS, Prisma, PostgreSQL (hosted on Neon) and React. The API provides catalog CRUD for books and genres, search, sorting and pagination, and JWT authentication with role-based access control. The React client lets patrons browse, filter, search and sort the catalog.
 
+## Additional Client Features
+
+### Authentication
+
+- User registration
+- User login
+- JWT token storage
+- Protected routes
+- Session persistence
+
+### Reading List
+
+- Add books to a reading list
+- Remove books from a reading list
+- Clear the reading list
+- LocalStorage persistence
+
+### Space Booking
+
+- Space selection
+- Date selection
+- Start and end times
+- Booking confirmation
+- Protected booking routes
+
+### Admin Features
+
+- Protected administrator endpoints
+- Borrow request management
+- Booking management
+- Librarian-only functionality
+
+## Testing
+
+Automated tests cover critical business logic including:
+
+- Fine calculation
+- Borrow request processing
+- Authentication functionality
+- Booking conflict validation
+
+Run tests:
+
+```bash
+cd api
+npm test
+```
+
+Example output:
+
+```text
+PASS src/borrow-requests/fine-calculator.spec.ts
+PASS src/app.controller.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests: 3 passed, 3 total
+```
+
+## Capstone Overview
+
+This project represents the final capstone submission for the Full Stack Software Development programme. It combines all major features developed throughout Weeks 1–5 into a single integrated application and extends them through additional testing, documentation, deployment, and advanced functionality.
+
+The system provides a complete library workflow for both patrons and librarians.
+
+### Patron Features
+
+- Register and login
+- Browse the library catalogue
+- Search books by title or author
+- Filter books by genre
+- Sort books by multiple criteria
+- View detailed book information
+- Add books to a reading list
+- Submit borrow requests
+- Book study spaces
+
+### Librarian Features
+
+- Manage books
+- Manage genres
+- Review borrow requests
+- Approve or reject requests
+- Mark books as returned
+- Automatically calculate overdue fines
+- View booking activity
+
+### Borrow Tracking Features
+
+- Borrow request lifecycle management
+- Status-based workflow
+- Automatic overdue fine calculation
+- Fine calculation testing
+
+### Space Booking Features
+
+- Space reservations
+- Booking conflict prevention
+- Protected admin booking views
+- Server-side overlap detection
+
+## Advanced Feature
+
+### Book Reviews and Ratings
+
+The application includes a review system that allows patrons to rate and review books.
+
+Features include:
+
+- Star ratings
+- Written reviews
+- One review per user per book
+- Review history linked to books
+- Average rating calculations
+
+## SDG Alignment
+
+This project aligns with:
+
+### SDG 4 – Quality Education
+
+The platform improves access to educational resources by helping learners discover, borrow, and manage books efficiently.
+
+### SDG 9 – Industry, Innovation and Infrastructure
+
+The project demonstrates modern software development practices, cloud databases, API development, authentication, testing, and deployment.
+
+## Additional Capstone Screenshots
+
+The following screenshots will be added after final deployment and integration:
+
+### Authentication
+
+- Login page
+- Register page
+
+### Reading List
+
+- Reading list page
+- Add/remove reading list actions
+
+### Book Details
+
+- Individual book detail page
+- Reviews and ratings section
+
+### Borrow Requests
+
+- Borrow request submission
+- Admin borrow request management
+
+### Space Booking
+
+- Space booking form
+- Booking confirmation view
+
+### Administration
+
+- Borrow request administration page
+- Booking administration page
+
+## Live Deployment
+
+### Frontend
+
+To be added after deployment.
+
+### Backend
+
+To be added after deployment.
+
+## Future Improvements
+
+- Email reminders for due dates
+- Recommendation engine
+- Online fine payments
+- Waitlist system for unavailable books
+- Mobile application support
+
+## Author
+
+Michaela
+
+Full Stack Developer
+
+Capstone Project – Library Management System
+
 ## Setup
 
 1. `cd api`

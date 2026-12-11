@@ -6,14 +6,14 @@ export default function BookCover({ book }) {
       <img
         src={book.coverImage}
         alt={`Cover of ${book.title}`}
-        className="aspect-[2/3] w-full rounded-r-lg rounded-l-sm object-cover shadow-md"
+        className="aspect-2/3 w-full rounded-r-lg rounded-l-sm object-cover shadow-md"
       />
     )
   }
 
   return (
     <div
-      className="flex aspect-[2/3] w-full flex-col justify-between rounded-r-lg rounded-l-sm p-4 pl-5 text-white"
+      className="flex aspect-2/3 w-full flex-col justify-between rounded-r-lg rounded-l-sm p-4 pl-5 text-white"
       style={{
         backgroundColor: COLORS[book.genreId % COLORS.length],
         boxShadow: 'inset 7px 0 0 rgba(0,0,0,.22), 0 6px 14px rgba(0,0,0,.18)',
