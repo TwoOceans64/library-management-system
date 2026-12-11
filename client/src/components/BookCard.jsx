@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import BookCover from './BookCover'
 import { useReadingList } from '../context/ReadingListContext'
+import { StarDisplay } from './StarRating'
 
 export default function BookCard({ book }) {
   const { has, add, remove } = useReadingList()
@@ -20,6 +21,9 @@ export default function BookCard({ book }) {
           ? `${book.availableCopies} of ${book.totalCopies} available`
           : 'All copies out'}
       </p>
+      <div className="mt-1">
+        <StarDisplay value={book.averageRating} count={book.reviewCount} />
+      </div>
       <button
         type="button"
         aria-pressed={saved}

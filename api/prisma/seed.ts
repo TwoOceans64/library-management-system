@@ -29,8 +29,11 @@ const books = [
 ];
 
 async function main() {
-  // Clear existing data so the seed can be re-run
+  // Clear existing data so the seed can be re-run.
+  // Rows that reference books and users must be deleted first.
   await prisma.review.deleteMany();
+  await prisma.borrowRequest.deleteMany();
+  await prisma.booking.deleteMany();
   await prisma.book.deleteMany();
   await prisma.genre.deleteMany();
   await prisma.user.deleteMany();
@@ -62,14 +65,33 @@ async function main() {
   // Sample accounts with bcrypt-hashed passwords (login with Password123!)
   const passwordHash = await bcrypt.hash('Password123!', 10);
 
-  await prisma.user.create({
+  const librarian = await prisma.user.create({
     data: { email: 'librarian@example.com', password: passwordHash, role: 'LIBRARIAN' },
   });
-  await prisma.user.create({
+  const patron = await prisma.user.create({
     data: { email: 'patron@example.com', password: passwordHash, role: 'PATRON' },
   });
 
-  console.log(`Seeded ${genres.length} genres and ${books.length} books.`);
+  // Sample reviews on the first four books so ratings show in the catalog
+  const sample = await prisma.book.findMany({ orderBy: { id: 'asc' }, take: 4 });
+  const ratings = [[5, 4], [4, 3], [5, 5], [3, 4]];
+  for (const [i, b] of sample.entries()) {
+    await prisma.review.create({
+      data: {
+        bookId: b.id,
+        userId: librarian.id,
+        rating: ratings[i][0],
+        comment: 'A solid addition to the shelves.',
+      },
+    });
+    await prisma.review.create({
+      data: { bookId: b.id, userId: patron.id, rating: ratings[i][1] },
+    });
+  }
+
+  console.log(
+    `Seeded ${genres.length} genres, ${books.length} books and ${sample.length * 2} reviews.`,
+  );
 }
 
 main()
