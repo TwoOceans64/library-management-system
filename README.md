@@ -1,368 +1,200 @@
-# library-management-system
+# Library Management System
 
-A library catalog built with NestJS, Prisma, PostgreSQL (hosted on Neon) and React. The API provides catalog CRUD for books and genres, search, sorting and pagination, and JWT authentication with role-based access control. The React client lets patrons browse, filter, search and sort the catalog.
+A full-stack library application: patrons browse a catalogue, keep a reading list, book study spaces and review books, and librarians manage borrow requests and bookings. Built as the capstone for the Full Stack Software Development programme.
 
-## Additional Client Features
+**Live app:** https://library-management-system-sand-beta.vercel.app
+**Live API:** https://library-api-o0zz.onrender.com
+**Repository:** https://github.com/TwoOceans64/library-management-system
 
-### Authentication
+> The API runs on a free Render instance that sleeps when idle. The first request after a quiet period can take up to a minute while the API and its Neon database wake up.
 
-- User registration
-- User login
-- JWT token storage
-- Protected routes
-- Session persistence
+## Purpose
 
-### Reading List
+This project supports **SDG 4 (Quality Education)** and **SDG 10 (Reduced Inequalities)**.
 
-- Add books to a reading list
-- Remove books from a reading list
-- Clear the reading list
-- LocalStorage persistence
+Access to books and quiet places to study is unequal. A library system that is free to browse widens access to learning resources for people who cannot afford to buy books or do not have a quiet place to study. These features serve that purpose:
 
-### Space Booking
+- **Free catalogue access:** anyone can browse, search, filter and sort the full catalogue without an account.
+- **Reading list:** learners can collect the books they want to read, and the list is kept in the browser.
+- **Space booking:** logged-in users reserve study spaces, and the server refuses overlapping bookings so a slot is fair for everyone.
+- **Book reviews and star ratings (advanced feature):** readers help each other find good books through ratings and short reviews, so people can choose what to borrow without having to buy first.
 
-- Space selection
-- Date selection
-- Start and end times
-- Booking confirmation
-- Protected booking routes
+## Features
 
-### Admin Features
+**Patrons**
+- Register and log in (JWT), with the session kept across page reloads
+- Browse the catalogue with search by title or author, genre filter, sorting and pagination
+- View a book's details, availability and reviews
+- Add and remove books on a reading list, saved in `localStorage`
+- Book a study space (protected page: space, date, start and end time)
+- Rate and review books (one review per user per book, editable and deletable)
+- Submit borrow requests through the API (`POST /borrow-requests`)
 
-- Protected administrator endpoints
-- Borrow request management
-- Booking management
-- Librarian-only functionality
+**Librarians**
+- Create, update and delete books
+- List, approve, reject and mark borrow requests as returned (admin API)
+- Late returns get a fine calculated automatically
+- View all bookings (admin API)
+- Delete any review
 
-## Testing
+**Advanced feature: book reviews and star ratings**
+- Star rating (1 to 5) and optional comment on every book
+- Average rating and review count on every book card and detail page
+- Posting again updates your existing review
+- Only the review's author or a librarian can delete a review
+- Reviewers are shown by the part of their email before the `@`
 
-Automated tests cover critical business logic including:
+## Tech stack
 
-- Fine calculation
-- Borrow request processing
-- Authentication functionality
-- Booking conflict validation
+| Layer | Technology |
+|---|---|
+| API | NestJS, TypeScript, Passport JWT, class-validator, `@nestjs/throttler` |
+| Database | PostgreSQL on Neon, Prisma ORM |
+| Client | React 19, Vite, Tailwind CSS, React Router, axios |
+| Tests | Jest with mocked Prisma |
+| Hosting | Render (API), Vercel (client), Neon (database) |
 
-Run tests:
+## Screenshots
 
-```bash
-cd api
-npm test
-```
+Taken on the live deployment.
 
-Example output:
+| | |
+|---|---|
+| ![Catalogue with ratings](screenshots/docs/catalog.png) **Catalogue with star ratings** | ![Book detail and reviews](screenshots/docs/book-detail.png) **Book detail and reviews** |
+| ![Login](screenshots/docs/login.png) **Login** | ![Reading list](screenshots/docs/reading-list.png) **Reading list** |
+| ![Space booking](screenshots/docs/space-booking.png) **Space booking** | ![Mobile catalogue](screenshots/docs/mobile-catalog.png) **Responsive layout on a phone** |
 
-```text
-PASS src/borrow-requests/fine-calculator.spec.ts
-PASS src/app.controller.spec.ts
+**Space booking confirmation**
 
-Test Suites: 2 passed, 2 total
-Tests: 3 passed, 3 total
-```
+![Space booking confirmation](screenshots/docs/booking-confirmation.png)
 
-## Capstone Overview
+Earlier work (Prisma Studio and catalogue filtering):
 
-This project represents the final capstone submission for the Full Stack Software Development programme. It combines all major features developed throughout Weeks 1–5 into a single integrated application and extends them through additional testing, documentation, deployment, and advanced functionality.
-
-The system provides a complete library workflow for both patrons and librarians.
-
-### Patron Features
-
-- Register and login
-- Browse the library catalogue
-- Search books by title or author
-- Filter books by genre
-- Sort books by multiple criteria
-- View detailed book information
-- Add books to a reading list
-- Submit borrow requests
-- Book study spaces
-
-### Librarian Features
-
-- Manage books
-- Manage genres
-- Review borrow requests
-- Approve or reject requests
-- Mark books as returned
-- Automatically calculate overdue fines
-- View booking activity
-
-### Borrow Tracking Features
-
-- Borrow request lifecycle management
-- Status-based workflow
-- Automatic overdue fine calculation
-- Fine calculation testing
-
-### Space Booking Features
-
-- Space reservations
-- Booking conflict prevention
-- Protected admin booking views
-- Server-side overlap detection
-
-## Advanced Feature
-
-### Book Reviews and Ratings
-
-The application includes a review system that allows patrons to rate and review books.
-
-Features include:
-
-- Star ratings
-- Written reviews
-- One review per user per book
-- Review history linked to books
-- Average rating calculations
-
-## SDG Alignment
-
-This project aligns with:
-
-### SDG 4 – Quality Education
-
-The platform improves access to educational resources by helping learners discover, borrow, and manage books efficiently.
-
-### SDG 9 – Industry, Innovation and Infrastructure
-
-The project demonstrates modern software development practices, cloud databases, API development, authentication, testing, and deployment.
-
-## Additional Capstone Screenshots
-
-The following screenshots will be added after final deployment and integration:
-
-### Authentication
-
-- Login page
-- Register page
-
-### Reading List
-
-- Reading list page
-- Add/remove reading list actions
-
-### Book Details
-
-- Individual book detail page
-- Reviews and ratings section
-
-### Borrow Requests
-
-- Borrow request submission
-- Admin borrow request management
-
-### Space Booking
-
-- Space booking form
-- Booking confirmation view
-
-### Administration
-
-- Borrow request administration page
-- Booking administration page
-
-## Live Deployment
-
-### Frontend
-
-To be added after deployment.
-
-### Backend
-
-To be added after deployment.
-
-## Future Improvements
-
-- Email reminders for due dates
-- Recommendation engine
-- Online fine payments
-- Waitlist system for unavailable books
-- Mobile application support
-
-## Author
-
-Michaela
-
-Full Stack Developer
-
-Capstone Project – Library Management System
+![Genre table](screenshots/genre.png)
+![Book table](screenshots/books.png)
+![All books, sorted by title](screenshots/client/all-books.png)
+![Pagination: page 1 of 2](screenshots/client/page-1-of-2.png)
 
 ## Setup
 
+You need Node.js 20 or newer and a PostgreSQL database (a free Neon project works).
+
+**API**
 1. `cd api`
 2. `npm install`
-3. Copy `.env.example` to `.env` and set your own values:
+3. Copy `.env.example` to `.env` and set:
    - `DATABASE_URL`: your PostgreSQL connection string
    - `JWT_SECRET`: a long random string, for example from `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
 4. `npx prisma migrate dev`
 5. `npx prisma db seed`
 6. `npm run start:dev` (the API runs on `http://localhost:3000`)
 
-The seed creates 4 genres, 16 books and two sample accounts (password `Password123!` for both, sample data only):
+**Client**
+1. `cd client`
+2. `npm install`
+3. Create `client/.env` with `VITE_API_URL=http://localhost:3000`
+4. `npm run dev` and open `http://localhost:5173`
+
+Vite reads `VITE_API_URL` when it starts, so restart `npm run dev` after changing it.
+
+**Sample accounts** (created by the seed, password `Password123!`, sample data only)
 
 | Email | Role |
 |---|---|
 | `librarian@example.com` | LIBRARIAN |
 | `patron@example.com` | PATRON |
 
-## API Endpoints
+The seed also creates 4 genres, 16 books and 8 sample reviews. It clears existing data first, so it can be run again.
+
+## API endpoints
 
 | Method | Route | Access | Description |
 |---|---|---|---|
 | POST | `/auth/register` | Public | Create a PATRON account, returns a JWT |
 | POST | `/auth/login` | Public (rate-limited) | Returns a JWT |
 | GET | `/users/profile` | Logged in | The authenticated user's profile |
-| GET | `/genres` | Public | List genres with book counts |
-| GET | `/genres/:id` | Public | One genre |
-| POST | `/genres` | Public | Create a genre |
-| PATCH | `/genres/:id` | Public | Update a genre |
-| DELETE | `/genres/:id` | Public | Delete a genre (blocked if it still has books) |
-| GET | `/books` | Public | List books with filtering, search, sorting and pagination |
-| GET | `/books/:id` | Public | One book |
-| POST | `/books` | LIBRARIAN | Create a book |
-| PATCH | `/books/:id` | LIBRARIAN | Update a book |
-| DELETE | `/books/:id` | LIBRARIAN | Delete a book |
+| GET | `/genres`, `/genres/:id` | Public | List genres, one genre |
+| POST, PATCH, DELETE | `/genres`, `/genres/:id` | Public | Create, update, delete a genre (delete blocked while it has books) |
+| GET | `/books` | Public | List books with filtering, search, sorting, pagination, `averageRating` and `reviewCount` |
+| GET | `/books/:id` | Public | One book with its rating |
+| POST, PATCH, DELETE | `/books`, `/books/:id` | LIBRARIAN | Create, update, delete a book |
+| GET | `/books/:bookId/reviews` | Public | Reviews for a book |
+| POST | `/books/:bookId/reviews` | Logged in | Create or update your review (rating 1 to 5, optional comment) |
+| DELETE | `/reviews/:id` | Author or LIBRARIAN | Delete a review |
+| POST | `/borrow-requests` | Logged in | Create a borrow request |
+| GET | `/admin/borrow-requests` | LIBRARIAN | List borrow requests |
+| PATCH | `/admin/borrow-requests/:id` | LIBRARIAN | Update the status, and calculate the fine on a late return |
+| POST | `/bookings` | Logged in | Book a space, refused with 409 if the slot overlaps |
+| GET | `/admin/bookings` | LIBRARIAN | List all bookings |
 
-### Filtering, search, sorting and pagination
+`GET /books` accepts `genreId`, `search`, `sortBy` (`title`, `author`, `isbn`, `totalCopies`, `availableCopies`), `page` and `limit` (default 10, maximum 100). The response has `data` and `meta` (`total`, `page`, `limit`, `totalPages`).
 
-`GET /books` accepts these query parameters:
+## Authentication and authorization
 
-| Parameter | Description |
+- Registration and login return a JWT signed with `JWT_SECRET`. Clients send it as `Authorization: Bearer <token>`.
+- Passwords are hashed with bcrypt and are never returned.
+- `JwtAuthGuard` verifies the token and `RolesGuard` checks the user's role against `@Roles()`. A missing or invalid token returns 401, and the wrong role returns 403.
+- `/auth/register` always creates a `PATRON`. The global `ValidationPipe` (`whitelist: true`) strips any role field.
+- `/auth/login` allows 5 attempts per minute per IP, then returns 429.
+- In production, CORS only accepts requests from the deployed client (`FRONTEND_URL`).
+
+## Testing
+
+The riskiest logic has unit tests with a mocked Prisma client. From `api`:
+
+```bash
+npm test
+```
+
+Current result: **Unit tests (npm test): 6 suites, 24 tests. End-to-end tests (npm run test:e2e): 2 suites, 19 tests.**
+
+| Suite | What it protects |
 |---|---|
-| `genreId` | Only books in this genre |
-| `search` | Case-insensitive match on title or author |
-| `sortBy` | `title`, `author`, `isbn`, `totalCopies` or `availableCopies` (default: oldest id first) |
-| `page` | Page number (default 1) |
-| `limit` | Books per page (default 10, maximum 100) |
+| `fine-calculator.spec.ts` | On-time and late fines |
+| `borrow-requests.service.spec.ts` | Missing request gives 404, fine on late return, no fine on time, other status changes leave the fine alone |
+| `bookings.service.spec.ts` | Overlapping bookings are refused and not saved, free slots are created, the overlap query is correct |
+| `reviews.service.spec.ts` | One review per user per book, 404 for a missing book, email masking, delete allowed for the author and librarians only |
+| `roles.guard.spec.ts` | Allows the right role, blocks the wrong role and requests without a user |
+| `app.controller.spec.ts` | Default controller |
 
-Example: `GET /books?genreId=10&search=wizard&sortBy=title&page=1&limit=5`. The response contains `data` (the books, each with its genre) and `meta` (`total`, `page`, `limit`, `totalPages`). An unknown `sortBy` value is ignored.
+## Postman collection
 
-## Authentication and Authorization
+Import `docs/postman_collection.json` into Postman for a request per endpoint of the Week 2 API. Run **Login (librarian)** first, because it stores the token used by the other requests.
 
-- **Registration and login** issue a JWT signed with `JWT_SECRET` (valid for one day). Send it as `Authorization: Bearer <token>`.
-- **Passwords** are hashed with bcrypt before they are saved. They are never returned by the API.
-- **Roles:** `JwtAuthGuard` verifies the token, then `RolesGuard` checks `req.user.role` against the roles named in `@Roles()`. Creating, updating and deleting books requires the `LIBRARIAN` role. A missing or invalid token returns 401, and a valid token with the wrong role returns 403.
-- **Safe registration:** `/auth/register` always creates a `PATRON`. The role field is stripped by the global `ValidationPipe` (`whitelist: true`), so nobody can register themselves as a librarian.
-- **Rate limiting:** `/auth/login` allows 5 attempts per minute per IP (`@nestjs/throttler`) and then returns 429.
-- **Validation:** DTOs use `class-validator` on every field, and invalid input returns 400 with a list of messages.
+## Schema decisions
 
-## Postman Collection
+- **`Book` references `Genre` by `genreId`** instead of embedding it. A genre is defined once, renaming it is one update, and the foreign key stops books pointing at a genre that does not exist.
+- **`User.role` is a `Role` enum** (`PATRON` or `LIBRARIAN`), so Postgres and TypeScript reject any other value. It defaults to `PATRON`, the lowest privilege.
+- **`Review` has a unique `(bookId, userId)`**, so the database itself guarantees one review per user per book.
+- **`BorrowRequest` and `Booking` use status enums** (`BorrowStatus`, `BookingStatus`), and bookings are checked for overlap on the server before they are saved.
 
-Import `docs/postman_collection.json` into Postman. It has a request for every endpoint. Run **Login (librarian)** first, because it stores the token used by the other requests. **Create genre** and **Create book** store the ids used by the update and delete requests.
+## Project structure
 
-## Client
+```
+api/        NestJS API, Prisma schema, seed and tests
+client/     React app (Vite)
+docs/       Postman collection
+screenshots/ Screenshots used in this README (screenshots/docs for the deployed app)
+DEPLOYMENT.md, CONTRIBUTIONS.md
+```
 
-The patron-facing catalog is a React app built with Vite, Tailwind CSS, React Router and axios.
+## Git workflow
 
-To run it:
+Work is done on feature branches and merged into `main` through pull requests (`feature/reviews`, `feature/tests`, `feature/deploy-config`, `feature/vercel-config`). This was a solo project, so the pull requests were reviewed by the author.
 
-1. Start the API: `cd api`, then `npm run start:dev`
-2. In a second terminal: `cd client`, `npm install`, `npm run dev`
-3. Open `http://localhost:5173`
+## Known limitations
 
-`client/.env` holds `VITE_API_URL`, the address of the API (default `http://localhost:3000`). Vite reads it when the dev server starts, so restart `npm run dev` after changing it.
+- There are no admin pages in the React client. Librarian features (approving requests, marking returns, viewing bookings) are available through the protected admin API.
+- Genre create, update and delete endpoints are not yet restricted to librarians.
+- The free hosting tiers sleep when idle, so the first request can be slow.
 
-**Pages and components**
+## Future improvements
 
-| File | Role |
-|---|---|
-| `src/main.jsx` | Wraps `<App />` in `<BrowserRouter>` |
-| `src/App.jsx` | Routes for `/` and `/books/:id` |
-| `src/pages/HomePage.jsx` | Holds the shared filter state (genre, search, sort) and renders the search bar, sort control, genre filter and book grid |
-| `src/pages/BookDetail.jsx` | Reads the id with `useParams()` and fetches `GET /books/:id` |
-| `src/components/BookGrid.jsx` | Fetches `GET /books` with the filters, with loading, error and empty states and pagination |
-| `src/components/BookCard.jsx` | One book in the grid, linking to its detail page |
-| `src/components/BookCover.jsx` | A generated cover coloured by genre, or the cover image if the book has one |
-| `src/components/SearchBar.jsx` | Debounces input with `setTimeout` and a cleanup function before calling `onSearch` |
+- Admin pages in the client
+- Email reminders for due dates
+- Waitlist for unavailable books
+- Online fine payments
 
-**Behaviour**
+## Author
 
-- **Search:** waits 400 ms after the last keystroke before it queries the API, so typing a word sends one request instead of one per letter.
-- **Genre filter and sort:** changing either one returns the grid to page 1.
-- **Stale responses:** each request is cancelled with an `AbortController` when the filters change, so a slow response can never overwrite a newer one.
-- **States:** a skeleton grid while loading, an error message with a "Try again" button when the API is unreachable, and an empty message when nothing matches.
-- **Detail page:** shows the title, author, genre, ISBN, availability and description, and a missing book shows a clear message.
-
-## Schema Decisions
-
-**Why `Book` references `Genre` instead of embedding it**
-
-Each `Book` stores a `genreId` foreign key (with a Prisma `@relation`) pointing to a single row in the `Genre` table, rather than copying the genre's details into every book. Many books share one genre, and genres are managed independently, so renaming a genre should not require updating every book.
-
-- **One source of truth.** A genre is defined once. Renaming it is a single-row update, not an edit to every book.
-- **No inconsistency.** Embedded strings drift ("Sci-Fi", "SciFi", "science fiction"). A foreign key guarantees every book points to a genre that really exists.
-- **Genres are queried on their own.** "List all genres" and "all books in a genre" are simple indexed queries.
-- **Genres carry their own data.** A genre has its own attributes (such as a `slug`) without bloating every book record.
-
-**Why `User` uses a `Role` enum**
-
-`User` stores a `role` field using a `Role` enum (`PATRON` or `LIBRARIAN`), so both Postgres and TypeScript reject any other value. It defaults to `PATRON`, so new accounts get the lowest privilege.
-
-**Review model (stretch)**
-
-`Review` links a `Book` and a `User` with a `rating` and optional `comment`. A unique constraint on `bookId` and `userId` means each user can review a book only once.
-
-**Prisma vs. a document database**
-
-In a document database like MongoDB I would likely have embedded the genre inside each book for single-read convenience. In Prisma with PostgreSQL, the schema pushes me to normalize, and the database enforces the relation. Fetching a book with its genre needs an explicit `include: { genre: true }`, but in return I get integrity and consistent data.
-
-## Screenshots
-
-Screenshots of the seeded database in Prisma Studio.
-
-**Genre table (4 genres)**
-
-![Genre table](screenshots/genre.png)
-
-**Book table (16 books, each linked to a genre via `genreId`)**
-
-![Book table](screenshots/books.png)
-
-**User table (one librarian, one patron)**
-
-![User table](screenshots/user.png)
-
-**Review table (stretch task)**
-
-![Review table](screenshots/review.png)
-
-### Client (React catalog)
-
-Screenshots of the catalog running against the live API.
-
-**The full catalog: all 16 books, sorted by title**
-
-![All books, sorted by title](screenshots/client/all-books.png)
-
-**Genre filter: Biography**
-
-![Biography books](screenshots/client/biography.png)
-
-**Genre filter: Fantasy**
-
-![Fantasy books](screenshots/client/fantasy.png)
-
-**Genre filter: Mystery**
-
-![Mystery books](screenshots/client/mystery.png)
-
-**Sort by newest first (the default order)**
-
-![Sorted by newest first](screenshots/client/sort-by-newest-first.png)
-
-**Sort by title**
-
-![Sorted by title](screenshots/client/sort-by-title.png)
-
-**Sort by author, filtered to Science Fiction**
-
-![Science Fiction sorted by author](screenshots/client/sort-by-author-science-fiction.png)
-
-**Pagination: page 1 of 2**
-
-![Page 1 of 2](screenshots/client/page-1-of-2.png)
-
-**Pagination: page 2 of 2**
-
-![Page 2 of 2](screenshots/client/page-2-of-2.png)
+Michaela, Full Stack Developer. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
