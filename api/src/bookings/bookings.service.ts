@@ -51,7 +51,8 @@ export class BookingsService {
   findAll() {
     return this.prisma.booking.findMany({
       include: {
-        user: true,
+        // Only the fields a librarian needs: never the password hash
+        user: { select: { id: true, email: true } },
         space: true,
       },
     });
