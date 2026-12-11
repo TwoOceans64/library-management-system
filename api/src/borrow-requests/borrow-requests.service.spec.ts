@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { NotFoundException } from '@nestjs/common';
 import { BorrowStatus } from '@prisma/client';
-import { BorrowRequestsService } from './borrow-requests.service';
+import {
+  BorrowRequestsService,
+  LOAN_PERIOD_DAYS,
+} from './borrow-requests.service';
 
 type AnyFn = (...args: any[]) => any;
 
@@ -58,19 +61,48 @@ describe('BorrowRequestsService.updateStatus', () => {
     expect(Number(updateArg().data.fineAmount)).toBe(0);
   });
 
-  it('does not set returnedAt or change the fine for non-return status changes', async () => {
-    const other = Object.values(BorrowStatus).find(
-      (s) => s !== BorrowStatus.RETURNED,
-    ) as BorrowStatus;
+  it('sets approvedAt and a due date when a request is approved', async () => {
+    prisma.borrowRequest.findUnique.mockResolvedValue({
+      id: 1,
+      dueDate: null,
+      fineAmount: 0,
+    });
+
+    await service.updateStatus(1, BorrowStatus.APPROVED);
+
+    const { data } = updateArg();
+    expect(data.status).toBe(BorrowStatus.APPROVED);
+    expect(data.approvedAt).toBeInstanceOf(Date);
+    const expected = Date.now() + LOAN_PERIOD_DAYS * DAY;
+    expect(Math.abs(data.dueDate.getTime() - expected)).toBeLessThan(5000);
+  });
+
+  it('keeps an existing due date when a request is approved again', async () => {
+    const existing = new Date('2026-12-31T00:00:00.000Z');
+    prisma.borrowRequest.findUnique.mockResolvedValue({
+      id: 1,
+      dueDate: existing,
+      fineAmount: 0,
+    });
+
+    await service.updateStatus(1, BorrowStatus.APPROVED);
+
+    expect(updateArg().data.dueDate).toEqual(existing);
+  });
+
+  it('does not set returnedAt, approvedAt or a due date for other status changes', async () => {
     prisma.borrowRequest.findUnique.mockResolvedValue({
       id: 1,
       dueDate: new Date(Date.now() - 3 * DAY),
       fineAmount: 0,
     });
 
-    await service.updateStatus(1, other);
+    await service.updateStatus(1, BorrowStatus.REJECTED);
 
-    expect(updateArg().data.returnedAt).toBeUndefined();
-    expect(Number(updateArg().data.fineAmount)).toBe(0);
+    const { data } = updateArg();
+    expect(data.returnedAt).toBeUndefined();
+    expect(data.approvedAt).toBeUndefined();
+    expect(data.dueDate).toBeUndefined();
+    expect(Number(data.fineAmount)).toBe(0);
   });
 });
