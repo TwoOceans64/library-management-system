@@ -33,7 +33,7 @@ Access to books and quiet places to study is unequal. A library system that is f
 **Librarians**
 - Create, update and delete books
 - List, approve, reject and mark borrow requests as returned (admin API)
-- Late returns get a fine calculated automatically
+- Approving a request sets a 14-day due date, and late returns are fined 5 per day automatically
 - View all bookings (admin API)
 - Delete any review
 
@@ -51,7 +51,7 @@ Access to books and quiet places to study is unequal. A library system that is f
 | API | NestJS, TypeScript, Passport JWT, class-validator, `@nestjs/throttler` |
 | Database | PostgreSQL on Neon, Prisma ORM |
 | Client | React 19, Vite, Tailwind CSS, React Router, axios |
-| Tests | Jest with mocked Prisma |
+| Tests | Jest and Supertest, with a mocked Prisma client |
 | Hosting | Render (API), Vercel (client), Neon (database) |
 
 ## Screenshots
@@ -133,29 +133,36 @@ The seed also creates 4 genres, 16 books and 8 sample reviews. It clears existin
 
 - Registration and login return a JWT signed with `JWT_SECRET`. Clients send it as `Authorization: Bearer <token>`.
 - Passwords are hashed with bcrypt and are never returned.
-- `JwtAuthGuard` verifies the token and `RolesGuard` checks the user's role against `@Roles()`. A missing or invalid token returns 401, and the wrong role returns 403.
+- `JwtAuthGuard` verifies the token and `RolesGuard` checks the user's role against `@Roles()`. A missing or invalid token returns 401, and the wrong role returns 403. This covers creating, updating and deleting books and every `/admin/...` route.
+- Bookings and borrow requests are saved under the logged-in user's id from the token.
+- The admin lists return only the `id` and `email` of each user, never the password hash.
 - `/auth/register` always creates a `PATRON`. The global `ValidationPipe` (`whitelist: true`) strips any role field.
 - `/auth/login` allows 5 attempts per minute per IP, then returns 429.
 - In production, CORS only accepts requests from the deployed client (`FRONTEND_URL`).
 
 ## Testing
 
-The riskiest logic has unit tests with a mocked Prisma client. From `api`:
+The riskiest logic has unit tests, and the main flows have end-to-end tests. Both use a mocked Prisma client, so they are fast and need no database. From `api`:
 
 ```bash
-npm test
+npm test          # unit tests
+npm run test:e2e  # end-to-end tests
 ```
 
-Current result: **Unit tests (npm test): 6 suites, 24 tests. End-to-end tests (npm run test:e2e): 2 suites, 19 tests.**
+**Results:** unit tests 6 suites and 26 tests, end-to-end tests 2 suites and 19 tests, all passing.
 
 | Suite | What it protects |
 |---|---|
 | `fine-calculator.spec.ts` | On-time and late fines |
-| `borrow-requests.service.spec.ts` | Missing request gives 404, fine on late return, no fine on time, other status changes leave the fine alone |
+| `borrow-requests.service.spec.ts` | Missing request gives 404, approval sets the approval time and a 14-day due date (an existing one is kept), fine on late return, no fine on time, other status changes leave the fields alone |
 | `bookings.service.spec.ts` | Overlapping bookings are refused and not saved, free slots are created, the overlap query is correct |
 | `reviews.service.spec.ts` | One review per user per book, 404 for a missing book, email masking, delete allowed for the author and librarians only |
 | `roles.guard.spec.ts` | Allows the right role, blocks the wrong role and requests without a user |
 | `app.controller.spec.ts` | Default controller |
+| `test/api.e2e-spec.ts` (e2e) | Starts the real API with a mocked database: register and login, wrong password gives 401, role checks on creating books, review validation and ownership, booking overlap gives 409, admin routes blocked for patrons |
+| `test/app.e2e-spec.ts` (e2e) | The app starts and answers `GET /` |
+
+The end-to-end tests found real problems that are now fixed: booking and borrow request creation did not require a login, the admin routes did not check for the librarian role, and the admin lists returned password hashes.
 
 ## Postman collection
 
@@ -180,7 +187,7 @@ DEPLOYMENT.md, CONTRIBUTIONS.md
 
 ## Git workflow
 
-Work is done on feature branches and merged into `main` through pull requests (`feature/reviews`, `feature/tests`, `feature/deploy-config`, `feature/vercel-config`). This was a solo project, so the pull requests were reviewed by the author.
+Work in Week 6 was done on feature branches and merged into `main` through pull requests: `feature/reviews`, `feature/tests`, `feature/deploy-config`, `feature/vercel-config`, `fix/secure-routes-and-e2e`, `fix/borrow-due-date` and `docs/capstone-docs`. This was a solo project, so the pull requests were reviewed by the author.
 
 ## Known limitations
 
