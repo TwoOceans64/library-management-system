@@ -20,7 +20,8 @@ export class BorrowRequestsService {
   findAll() {
     return this.prisma.borrowRequest.findMany({
       include: {
-        user: true,
+        // Only the fields a librarian needs: never the password hash
+        user: { select: { id: true, email: true } },
         book: true,
       },
     });
